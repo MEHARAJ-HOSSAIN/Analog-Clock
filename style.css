@@ -14,8 +14,8 @@
     background: #212121;
 }
 #box{
-    height: 500px;
-    width: 500px;
+    height: 380px;
+    width: 380px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -32,12 +32,13 @@
     align-items: center;
     color: white;
     font-size: 20px;
+    position: relative;
 }
 .number{
     position: absolute;
     font-weight:600;
     transform: rotate(calc(30deg*var(--i)));
-    inset: 120px;
+    inset: 18px;
     text-align: center;
 }
 .font{
@@ -52,12 +53,14 @@
     background: white;
     position: absolute;
     border: 1px solid black;
+    z-index: 8;
 }
 #hour,#min,#sec{
     position: absolute;
     display: flex;
     justify-content: center;
     align-items: flex-end;
+    z-index: 7;
 }
 #h{
     position: absolute;
@@ -79,8 +82,9 @@
 }
 #ok{
     padding: 10px;
-    position: absolute;
-    top: 470px;
+    z-index: 3;
+    position: relative;
+    top: 30px;
     border: 2px solid black;
     border-radius: 10px;
     font-weight: 700;
