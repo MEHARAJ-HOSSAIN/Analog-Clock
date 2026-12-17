@@ -7,6 +7,7 @@ const swap=document.getElementById("ok");
 const clock=document.getElementById("clock");
 const tik=document.getElementById("h");
 
+let mode=true;
 
 setInterval(()=>{
     let time=new Date();
@@ -24,6 +25,7 @@ setInterval(()=>{
 },1000);
 
 swap.addEventListener("click",event=>{
+    if(mode==false){
     body.style.background="#212121";
     clock.style.color="white";
     clock.style.background="rgb(39, 38, 38)";
@@ -32,8 +34,9 @@ swap.addEventListener("click",event=>{
     swap.style.color="black";
     swap.style.border="2px,solid,black";
     tik.style.background="white";
-});
-swap.addEventListener("dblclick",event=>{
+    mode=true;
+    }
+    else if(mode==true){
     body.style.background="rgb(254, 255, 239)";
     clock.style.color="black";
     clock.style.background="white";
@@ -42,5 +45,9 @@ swap.addEventListener("dblclick",event=>{
     swap.style.color="white";
     swap.style.border="2px,solid,black";
     tik.style.background="black";
-});
+    mode=false;
+    };
+}
+);
+
 
